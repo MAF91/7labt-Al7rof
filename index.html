@@ -165,6 +165,7 @@ body.cl #ov .bellb{display:flex}body.cl #ov #bjg{display:none}
 .tnote{font-size:13px;line-height:1.8;margin:4px 0 8px;padding:8px 10px;border:1px dashed var(--acc);border-radius:12px}.tnote svg{width:18px;height:18px;vertical-align:middle;color:var(--acc)}
 @keyframes hlp{0%{box-shadow:0 0 0 0 var(--acc);transform:scale(1)}50%{transform:scale(1.15)}100%{box-shadow:0 0 0 16px transparent;transform:scale(1)}}
 .ib.hl{animation:hlp .9s 4}
+.dice{left:auto;right:10px}
 </style></head><body>
 <header id="top"><div class="hg"><button class="ib" id="thb" onclick="openThemes()" aria-label="تغيير التصميم"><svg viewBox="0 0 24 24"><path d="M12 3C7 3 3 7 3 12s4 9 8.5 9c1.6 0 2-1 1.3-2-.7-1-.3-2.3 1-2.3H17c2.6 0 4-1.7 4-4 0-4.5-4-8.7-9-8.7z" style="fill:none;stroke:currentColor;stroke-width:1.7"/><circle cx="8" cy="11" r="1.8" style="fill:var(--a)"/><circle cx="12" cy="7.5" r="1.8" style="fill:var(--b)"/><circle cx="16" cy="11" r="1.8" style="fill:var(--acc)"/></svg></button><button class="ib" id="sndb" data-ns="1" onclick="toggleSnd()" aria-label="الصوت" title="الصوت"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="sw-on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="sw-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div><h1><svg class="lg" viewBox="0 0 200 200" role="img" aria-label="شعار حلبة الحروف"><circle cx="100" cy="100" r="92" style="fill:none;stroke:var(--acc);stroke-width:7"/><circle cx="100" cy="100" r="82" style="fill:none;stroke:var(--ol);stroke-width:1.5"/><polygon points="100.0,74.6 122.0,87.3 122.0,112.7 100.0,125.4 78.0,112.7 78.0,87.3" style="fill:var(--cf);stroke:var(--ol);stroke-width:2.5"/><polygon points="146.0,74.6 168.0,87.3 168.0,112.7 146.0,125.4 124.0,112.7 124.0,87.3" style="fill:var(--b)"/><polygon points="54.0,74.6 76.0,87.3 76.0,112.7 54.0,125.4 32.0,112.7 32.0,87.3" style="fill:var(--b)"/><polygon points="123.0,34.8 145.0,47.5 145.0,72.9 123.0,85.6 101.0,72.9 101.0,47.5" style="fill:var(--a)"/><polygon points="77.0,34.8 99.0,47.5 99.0,72.9 77.0,85.6 55.0,72.9 55.0,47.5" style="fill:var(--a)"/><polygon points="123.0,114.4 145.0,127.1 145.0,152.5 123.0,165.2 101.0,152.5 101.0,127.1" style="fill:var(--a)"/><polygon points="77.0,114.4 99.0,127.1 99.0,152.5 77.0,165.2 55.0,152.5 55.0,127.1" style="fill:var(--a)"/><path d="M110.0 91.4Q102.6 91.0 98.3 94.5Q93.9 98.0 93.9 102.4Q93.9 105.1 96.2 107.4Q98.1 109.4 103.3 109.4Q109.9 109.4 114.4 106.0Q114.4 106.0 114.4 112.1Q110.8 115.0 103.4 115.0Q93.9 115.0 89.5 110.6Q86.1 107.3 86.1 102.4Q86.1 98.5 89.1 94.7Q91.4 92.0 95.7 90.3Q93.9 90.2 90.6 90.7Q87.7 91.1 85.6 92.0Q85.6 92.0 85.6 86.4Q91.5 85.0 95.9 85.0Q103.6 85.0 110.0 85.8Q110.0 85.8 110.0 91.4Z" style="fill:var(--ct)"/></svg> حلبة الحروف</h1><div class="hg"><span class="ib hsp" aria-hidden="true"></span><button class="ib" id="homeb" onclick="toStart()" aria-label="الرئيسية" title="الرئيسية" style="visibility:hidden"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button></div></header>
 <div id="gm" class="sec cd"><div class="lbl" style="text-align:center">اختر اللعبة</div><button class="btn big2" onclick="show('home')"><svg viewBox="0 0 24 24" width="26" height="26" style="vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round"><polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/><polygon points="12,8 15.5,10 15.5,14 12,16 8.5,14 8.5,10"/></svg> خلية الحروف<small>فريقان يتنافسان على ربط الخلايا بالأسئلة</small></button><button class="btn big2" onclick="ihMenu()"><svg viewBox="0 0 24 24" width="26" height="26" style="vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg> إنسان حيوان نبات<small>أونلاين — كل لاعب يكتب إجاباته</small></button><div id="gmm" class="cap"></div></div>
@@ -181,9 +182,9 @@ body.cl #ov .bellb{display:flex}body.cl #ov #bjg{display:none}
 <div id="jr" style="display:none"><div class="lbl">أنا</div><div class="chips" id="jrc"></div><div id="jt"><input id="jnm" maxlength="14" placeholder="اكتب اسمك" autocomplete="off"><input id="jtn" maxlength="14" placeholder="اكتب اسم الفريق" autocomplete="off" style="margin-top:8px"><div class="sw" id="jsw"></div></div><button class="btn go" style="width:100%" onclick="joinGo()">انضم</button></div></div>
 <div id="lb" class="sec cd" style="display:none"><div class="lbl">رمز الغرفة</div><div id="lc" class="code"></div><button class="chip" onclick="copyCode()">نسخ الرمز</button><div id="ll" style="margin-top:12px"></div><button class="btn go" id="lbs" style="width:100%;margin-top:8px" onclick="hostStart()">ابدأ اللعبة</button><div id="lbm" class="cap"></div></div>
 <div id="bp" class="sec cd" style="display:none"><div class="lbl" id="bpt"></div><button class="bellbig" id="bpb" onclick="bellPress()" disabled></button><div id="bps"></div><button class="chip" onclick="bellLeave()">خروج</button></div>
-<div id="md" class="sec cd" style="display:none"><div class="lbl" style="text-align:center">شاشة المقدّم</div><div id="mdw" class="cap" style="font-size:16px">بانتظار فتح سؤال من الشاشة الرئيسية…</div><div id="mdq" style="display:none"><div class="big" id="mdL"></div><button class="pill" id="mdH" onclick="mdHint()">تلميح</button><div id="mdQ" style="font-size:19px;margin:10px 0"></div><div class="lbl">الجواب</div><div id="mdA" style="font-size:26px;font-weight:800;color:var(--acc);margin:4px 0 10px"></div><button class="btn" style="width:100%" onclick="mdSend({t:'showans'})">أظهر الجواب على الشاشة الرئيسية</button><div id="mdbl" style="display:none"><div id="mdbs" class="lbl"></div><div class="tr" id="mdbj"><button class="btn bj1" onclick="mdSend({t:'bj',v:1})">صح ✓</button><button class="btn bj0" onclick="mdSend({t:'bj',v:0})">خطأ ✗</button></div></div><div class="lbl">من جاوب؟</div><div class="tr"><button class="btn no" id="mdBA" onclick="mdSend({t:'res',w:'A'})"></button><button class="btn ok" id="mdBB" onclick="mdSend({t:'res',w:'B'})"></button></div><button class="btn nn" onclick="mdSend({t:'res',w:null})">ما أحد جاوب</button></div></div>
+<div id="md" class="sec cd" style="display:none"><div class="lbl" style="text-align:center">شاشة المقدّم</div><div id="mdw" class="cap" style="font-size:16px">بانتظار فتح سؤال من الشاشة الرئيسية…</div><div id="mdq" style="display:none"><div class="big" id="mdL"></div><button class="pill" id="mdH" onclick="mdHint()">تلميح</button><button class="chip" id="mdR" onclick="mdSend({t:'rq'})" style="margin-inline-start:8px">تغيير السؤال</button><div id="mdQ" style="font-size:19px;margin:10px 0"></div><div class="lbl">الجواب</div><div id="mdA" style="font-size:26px;font-weight:800;color:var(--acc);margin:4px 0 10px"></div><button class="btn" style="width:100%" onclick="mdSend({t:'showans'})">أظهر الجواب على الشاشة الرئيسية</button><div id="mdbl" style="display:none"><div id="mdbs" class="lbl"></div><div class="tr" id="mdbj"><button class="btn bj1" onclick="mdSend({t:'bj',v:1})">صح ✓</button><button class="btn bj0" onclick="mdSend({t:'bj',v:0})">خطأ ✗</button></div></div><div class="lbl">من جاوب؟</div><div class="tr"><button class="btn no" id="mdBA" onclick="mdSend({t:'res',w:'A'})"></button><button class="btn ok" id="mdBB" onclick="mdSend({t:'res',w:'B'})"></button></div><button class="btn nn" onclick="mdSend({t:'res',w:null})">ما أحد جاوب</button></div></div>
 <div id="gb" style="display:none"></div>
-<div id="hd"><div class="card"><button class="ib x" onclick="hdClose()" aria-label="إغلاق"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="big" style="font-size:22px">اختر المقدّم الجديد</div><div id="hdl"></div></div></div>
+<div id="hd"><div class="card"><button class="ib x" onclick="hdClose()" aria-label="إغلاق"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="big" style="font-size:22px">اختر المقدّم الجديد</div><div class="cap" style="margin:4px 0 8px">يحصل على كل صلاحيات المقدّم، وتأخذ أنت مكانه في فريقه (أو تصير مشاهدًا إن كان مشاهدًا).</div><div id="hdl"></div></div></div>
 <div id="qlib" class="sec cd" style="display:none"><div class="lbl">مكتبة الأسئلة</div><input id="qs" placeholder="ابحث في الأسئلة والأجوبة" oninput="libSearch(this.value)" autocomplete="off"><div class="lf" id="qlf"></div><div class="lf" id="qlc"></div><div class="cap" id="qln"></div><div id="qlist"></div><button class="btn" id="qmore" style="width:100%" onclick="libMore()">عرض المزيد</button><button class="btn" id="qlb" style="width:100%" onclick="libBack()">رجوع</button></div>
 <div id="ihm" class="sec cd" style="display:none"><div class="lbl" style="text-align:center">إنسان حيوان نبات (أونلاين)</div><div class="lbl">اسمك</div><input id="ihn" maxlength="12" placeholder="اكتب اسمك" autocomplete="off"><div id="iho"></div><button class="btn big2" id="rsm2" style="display:none" onclick="ihResume()"></button>
 <button class="btn big2" onclick="ihCreate()">إنشاء غرفة</button><div class="lbl">أو انضم برمز</div><input id="ihc" maxlength="5" placeholder="مثال: k7m2q" dir="ltr" autocomplete="off"><button class="btn go" style="width:100%;margin-top:10px" onclick="ihJoin()">انضم</button><div id="ihmsg" class="cap"></div></div>
@@ -213,7 +214,7 @@ body.cl #ov .bellb{display:flex}body.cl #ov #bjg{display:none}
 <div id="rs"><div class="card"><div id="rsI"></div><div id="rsT" class="big"></div><div id="rsS" style="margin:4px 0 8px;font-weight:700"></div><div id="rsC" style="margin-bottom:14px"></div><button class="btn go" id="rsN" style="width:100%"></button><button class="btn" id="rsTr" style="width:100%;display:none" onclick="openHD()">تغيير المقدّم</button><button class="btn" style="width:100%" onclick="closeRS();toStart()">إنهاء اللعب</button><button class="chip" onclick="closeRS();$('nx').style.display=''">عرض اللوحة</button></div></div>
 <div class="note">قد تكون بعض الأسئلة أجوبتها خاطئة، فإن لاحظت خطأً فتحقّق من الجواب قبل اعتماده. بعض الأسئلة الثقافية مستفادة من: المفكرة الدعوية وعالم الأسئلة والمعلومات.</div>
 <div id="fx"><div class="card"><button class="ib x" onclick="closeFix()" aria-label="إغلاق"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="big" id="fL"></div><div id="fT" style="margin:8px 0 14px"></div><button class="btn" id="fS" onclick="fixCell('sw')"></button><button class="btn" onclick="fixCell('rm')">إلغاء الملكية</button></div></div>
-<div id="ov"><div class="card"><button class="ib x" onclick="closeQ()" aria-label="إلغاء"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="pg1"><div class="big" id="L"></div><div id="qt" style="display:none"></div><button class="pill" id="hn" onclick="hint()"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/></svg> تلميح</button><div id="q"></div><div id="ansc"></div>
+<div id="ov"><div class="card"><button class="ib x dice" id="dicb" onclick="reQ()" aria-label="تغيير السؤال" title="تغيير السؤال"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5" style="fill:none;stroke:currentColor;stroke-width:1.8"/><g fill="currentColor"><circle cx="9" cy="9" r="1.4"/><circle cx="15" cy="9" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="9" cy="15" r="1.4"/><circle cx="15" cy="15" r="1.4"/></g></svg></button><button class="ib x" onclick="closeQ()" aria-label="إلغاء"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="pg1"><div class="big" id="L"></div><div id="qt" style="display:none"></div><button class="pill" id="hn" onclick="hint()"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/></svg> تلميح</button><div id="q"></div><div id="ansc"></div>
 <button class="btn show" id="sh" onclick="goAns()"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" style="fill:none;stroke:currentColor;stroke-width:1.8"/><circle cx="12" cy="12" r="3" style="fill:none;stroke:currentColor;stroke-width:1.8"/></svg> الجواب واختيار من جاوب</button><button class="chip" id="sh2" style="display:none" onclick="goAns()">عرض الجواب هنا</button></div>
 <div id="pg2" style="display:none"><div class="big" id="L2"></div><div id="q2" class="cap" style="font-size:16px"></div><div class="lbl">الجواب</div><div id="ans"></div><button class="btn" id="shAll" style="display:none;width:100%" onclick="shareAns()">أظهر الجواب للجميع</button><div class="lbl">من جاوب؟</div><div class="tr"><button class="btn no" id="bA" onclick="res('A')"></button><button class="btn ok" id="bB" onclick="res('B')"></button></div>
 <button class="btn nn" onclick="res(null)">ما أحد جاوب</button><button class="chip" id="bk" onclick="showPg(1)">رجوع للسؤال</button></div>
@@ -276,7 +277,7 @@ function pips(){const need=Math.ceil(RN/2),w=26,h=30,g=6;let s='';
     const pt=[[cx,0],[cx+w/2,h/4],[cx+w/2,h*.75],[cx,h],[cx-w/2,h*.75],[cx-w/2,h/4]].map(q=>q.join(',')).join(' ');
     s+='<polygon points="'+pt+'" style="fill:var(--cf);stroke:var(--ol);stroke-width:1.2"/><text x="'+cx+'" y="'+(h/2+4)+'" text-anchor="middle" style="font:700 11px sans-serif;fill:var(--ct)">'+(i+1)+'</text>'}
   return '<svg class="pp" viewBox="0 0 '+(RN*(w+g)-g)+' '+h+'" style="width:'+Math.min(100,RN*13)+'%;max-width:360px">'+s+'</svg><div class="cap">الأفضل من '+RN+' — يفوز من يكسب '+(need==1?'جولة واحدة':need==2?'جولتين':need+' جولات')+'</div>'}
-function szChips(){$('sz').innerHTML='<div class="pv">'+miniBoard()+'<div class="cap">'+N+'×'+N+' خلية</div></div>';const sp=document.createElement('div');sp.className='stp';sp.innerHTML='<button class="chip" onclick="stepN(-1)" aria-label="أصغر">−</button><b>'+N+'×'+N+'</b><button class="chip" onclick="stepN(1)" aria-label="أكبر">+</button>';$('sz').appendChild(sp);const m=document.createElement('button');m.className='chip'+(BO?' on':'');m.textContent='اللوحة فقط (بدون أسئلة)';m.onclick=()=>{BO=!BO;szChips()};$('sz').appendChild(m);const bl=document.createElement('button');bl.className='chip'+(BLON&&!BO?' on':'');bl.textContent='الجرس لكل فريق'+(BLON&&!BO?': مفعّل':'');if(BO){bl.disabled=true;bl.style.opacity='.4'}bl.onclick=()=>{BLON=BLON?0:1;szChips()};$('sz').appendChild(bl);const bn=document.createElement('div');bn.className='bnote';bn.textContent='يضغط الفريق جرسه أولًا ليحجز الإجابة، ثم يحكم المقدّم بصح أو خطأ';$('sz').appendChild(bn)}
+function szChips(){$('sz').innerHTML='<div class="pv">'+miniBoard()+'<div class="cap">'+N+'×'+N+' خلية</div></div>';const sp=document.createElement('div');sp.className='stp';sp.innerHTML='<button class="chip" onclick="stepN(-1)" aria-label="أصغر">−</button><b>'+N+'×'+N+'</b><button class="chip" onclick="stepN(1)" aria-label="أكبر">+</button>';$('sz').appendChild(sp);const m=document.createElement('button');m.className='chip'+(BO?' on':'');m.textContent='اللوحة فقط (بدون أسئلة)';m.onclick=()=>{BO=!BO;szChips()};$('sz').appendChild(m);const bl=document.createElement('button');bl.className='chip'+(BLON&&!BO?' on':'');bl.textContent='الجرس لكل فريق'+(BLON&&!BO?': مفعّل':'');if(BO){bl.disabled=true;bl.style.opacity='.4'}bl.onclick=()=>{BLON=BLON?0:1;szChips()};$('sz').appendChild(bl);const bn=document.createElement('div');bn.className='bnote';bn.textContent='يضغط الفريق جرسه أولًا ليحجز الإجابة، ثم يحكم المقدّم بصح أو خطأ';$('sz').appendChild(bn);if(BLON&&!BO){const hl=document.createElement('div');hl.className='lbl';hl.textContent='إيقاف جرس الفريق المخطئ';$('sz').appendChild(hl);[[0,'حتى نهاية السؤال'],[10,'10 ث'],[20,'20 ث'],[30,'30 ث'],[60,'60 ث']].forEach(([v,t])=>{const c=document.createElement('button');c.className='chip'+(BHOLD==v?' on':'');c.textContent=t;c.onclick=()=>{BHOLD=v;szChips()};$('sz').appendChild(c)})}}
 function chips(){szChips();swatches();thChips();stChips();$('chips').innerHTML='';Object.keys(D).forEach(k=>{const b=document.createElement('button');b.className='chip'+(sel.has(k)?' on':'');b.textContent=k+' ('+D[k].length+')';b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);chips()};$('chips').appendChild(b)});
   const n=[...sel].reduce((s,k)=>s+D[k].length,0);$('info').textContent='عدد الأسئلة المختارة: '+n}
 function begin(){
@@ -313,12 +314,12 @@ function spin(l,final,ty){
 function openQ(i){
   if(ON&&!HOST){if(MYR==turn&&!over&&GS&&!GS.q&&!owner[i])RM.presence({pick:{i:i,n:++PN}});return}
   if(owner[i]){openFix(i);return}if(over)return;
-  cur=i;BLS={on:(BLON&&!BO)?1:0,id:++BQ,by:'',w:'',o:'',rdy:0};bellUI();const l=cells[i],list=P[l];used[l]=used[l]||[];
+  cur=i;bltClear();BLS={on:(BLON&&!BO)?1:0,id:++BQ,by:'',w:'',o:'',rdy:0,lk:{},ls:{},fr:0,wc:0};bellUI();const l=cells[i],list=P[l];used[l]=used[l]||[];
   let pool=list.map((_,k)=>k).filter(k=>!used[l].includes(k));
   if(!pool.length){used[l]=[];pool=list.map((_,k)=>k)}
   const k=pool[Math.floor(Math.random()*pool.length)];used[l].push(k);
   $('L').textContent=l;spin(l,list[k][0],TN[list[k][2]]||'');
-  $('ans').textContent='';$('ansc').textContent='';$('ans').dataset.a=list[k][1];$('sh').style.display=BO?'none':'';$('hn').style.display=BO?'none':'';$('hn').disabled=false;$('hn').innerHTML=HB;$('qt').textContent='';$('ov').classList.add('on');
+  $('ans').textContent='';$('ansc').textContent='';$('ans').dataset.a=list[k][1];$('sh').style.display=BO?'none':'';$('hn').style.display=BO?'none':'';$('hn').disabled=false;$('hn').innerHTML=HB;$('dicb').style.display=BO?'none':'';$('qt').textContent='';$('ov').classList.add('on');
 }
 const HB='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"/></svg> تلميح';
 function hint(){const h=$('hn');h.textContent=$('qt').dataset.t||'عام';h.disabled=true;if(ON&&HOST&&Qs){Qs.h=1;pub()}}
@@ -326,29 +327,19 @@ function hint(){const h=$('hn');h.textContent=$('qt').dataset.t||'عام';h.disa
 let BLON=0,BLS=null,BN=0,LB={},BLK='',MDN={A:'',B:''};
 const BELLI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
 function blSrc(){return ON&&!HOST?(GS&&GS.q&&GS.q.bl):BLS}
-function bellUI(){
-  const z=$('bellz'),b=blSrc();
-  if(!b||!b.on||!b.rdy||BO||!$('ov').classList.contains('on')){z.classList.remove('on');return}
-  z.classList.add('on');z.querySelector('.bl2').style.display=(!ON&&BRN>0)?'none':'';
-  const by=b.by||'',o=b.o||'';
-  ['A','B'].forEach(t=>{const e=$('bell'+t);e.innerHTML=BELLI+'<span>'+esc(NM[t])+'</span>';e.classList.toggle('rung',by==t);e.disabled=!!by||o.includes(t)||(ON&&!HOST&&MYR!=t)});
-  $('bst').textContent=by?NM[by]+(b.w?' ('+b.w+')':'')+' ضغط الجرس — يجاوب الآن':(o?'أخطأ '+o.split('').map(t=>NM[t]).join(' و ')+' — الجرس للفريق الآخر':'اضغط جرس فريقك أولًا لتحجز الإجابة');
-  $('bjg').classList.toggle('on',!!by&&(!ON||HOST));
-}
-function blSync(){if(ON)return;if(BLS){const m={t:'bl',on:BLS.on,by:BLS.by,o:BLS.o,A:NM.A,B:NM.B};if(CURQ)CURQ.bl={on:BLS.on,by:BLS.by,o:BLS.o};bcs(m)}brPub()}
+function blSync(){if(ON)return;if(BLS){const m={t:'bl',on:BLS.on,by:BLS.by,o:BLS.o,fr:BLS.fr,A:NM.A,B:NM.B};if(CURQ)CURQ.bl={on:BLS.on,by:BLS.by,o:BLS.o,fr:BLS.fr};bcs(m)}brPub()}
 function bellSet(t,who){const b=BLS;if(!b||!b.on||!b.rdy||b.by||b.o.includes(t)||!$('ov').classList.contains('on'))return false;b.by=t;b.w=who||'';beep();bellUI();if(ON&&HOST)pub();else blSync();return true}
 function ring(t){
   if(ON&&!HOST){const b=GS&&GS.q&&GS.q.bl;if(MYR!=t||!b||!b.on||b.by||(b.o||'').includes(t))return;RM.presence({bell:{n:++BN,t:t,k:b.id}});return}
   bellSet(t,'')
 }
-function bellJudge(v){const b=BLS;if(!b||!b.by||(ON&&!HOST))return;if(v){res(b.by);return}b.o+=b.by;b.by='';b.w='';if(b.o.length>=2){res(null);return}bellUI();if(ON&&HOST)pub();else blSync()}
 function bellHost(ch,mem){
   const seen=[];['A','B'].forEach(t=>mem[t].forEach(p=>{const bl=p.presence&&p.presence.bell;if(bl&&bl.n!==LB[p.peer])seen.push({t:t,p:p,bl:bl})}));
   if(!seen.length)return;const ord=[...ch.joined,...ch.updated].map(x=>x.peer);
   seen.sort((x,y)=>{const a=ord.indexOf(x.p.peer),b=ord.indexOf(y.p.peer);return (a<0?1e9:a)-(b<0?1e9:b)});
   seen.forEach(s=>{LB[s.p.peer]=s.bl.n;if(PH=='play'&&!over&&s.bl.t==s.t&&BLS&&s.bl.k===BLS.id){const i=TMEM[s.t].indexOf(s.p.peer);bellSet(s.t,(MN[s.t]||[])[i]||'')}})
 }
-function mdBl(m){const z=$('mdbl');if(!m||!m.on){z.style.display='none';return}MDN={A:String(m.A||''),B:String(m.B||'')};z.style.display='';const by=m.by||'',o=String(m.o||'');$('mdbs').textContent=by?MDN[by]+' ضغط الجرس — حكّم على إجابته':(o?'أخطأ '+o.split('').map(t=>MDN[t]).join(' و ')+' — بانتظار الفريق الآخر…':'بانتظار ضغط الجرس…');$('mdbj').classList.toggle('on',!!by)}
+function mdBl(m){const z=$('mdbl');if(!m||!m.on){z.style.display='none';return}MDN={A:String(m.A||''),B:String(m.B||'')};z.style.display='';const by=m.by||'',o=String(m.o||'');$('mdbs').textContent=by?MDN[by]+' ضغط الجرس — حكّم على إجابته':(o?'أخطأ '+o.split('').map(t=>MDN[t]).join(' و ')+' — بانتظار الفريق الآخر…':(m.fr?'أخطأ الفريقان — الأجراس مفتوحة للجميع…':'بانتظار ضغط الجرس…'));$('mdbj').classList.toggle('on',!!by)}
 
 let LOCKC=0,BQ=0,BR=null,BRA=0,BRN=0,BRTok=0,BCODE='',LBB={},BRM=null,BG=null,BJ=0,BT='',BN2=0,BLK2='';
 const BELLI2='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
@@ -372,7 +363,7 @@ async function startBellRoom(){
 function brStop(){BRTok++;try{BR&&BR.leave()}catch(e){}BR=null;BRA=0;BRN=0;LBB={};const k=$('brc');if(k)k.style.display='none'}
 function brPhones(){return BR?BR.peers().filter(p=>!p.isMe&&p.presence&&p.presence.role=='bp'&&(p.presence.t=='A'||p.presence.t=='B')):[]}
 function brCount(){const ps=brPhones(),a=ps.filter(p=>p.presence.t=='A').length;BRN=ps.length;$('brn').textContent='المتصلون: '+NM.A+' ('+a+') • '+NM.B+' ('+(ps.length-a)+')';bellUI()}
-function brPub(){if(BR)BR.presence({g:{NM:{A:NM.A,B:NM.B},CA:CA,CB:CB,q:(BLS&&BLS.on&&BLS.rdy)?{open:1,id:BLS.id,by:BLS.by,o:BLS.o,w:BLS.w}:{open:0}}})}
+function brPub(){blStamp();if(BR)BR.presence({g:{NM:{A:NM.A,B:NM.B},CA:CA,CB:CB,q:(BLS&&BLS.on&&BLS.rdy)?{open:1,id:BLS.id,by:BLS.by,o:BLS.o,w:BLS.w,ls:BLS.ls,fr:BLS.fr}:{open:0}}})}
 function brPeers(ch){
   if(!BR)return;brCount();
   const ord=[...ch.joined,...ch.updated].map(x=>x.peer);
@@ -391,7 +382,7 @@ async function bellJoinCheck(c){
 function bellClientPeers(){
   if(!BRM)return;const h=BRM.peers().find(p=>p.presence&&p.presence.role=='bhost'&&p.presence.code==BCODE);
   if(!h){if(BJ)bellPhoneUI(true);return}
-  const g=h.presence.g;if(!g||!g.NM)return;BG=g;
+  const g=h.presence.g;if(!g||!g.NM)return;BG=g;{const k=(g.q&&g.q.id)+'|'+JSON.stringify(g.q&&g.q.ls);if(k!==BRK){BRK=k;BRT=Date.now()}g.rt=BRT}
   if(COL.includes(g.CA))CA=g.CA;if(COL.includes(g.CB))CB=g.CB;LOCKC=1;applyColors();
   if(!BJ){$('jm').textContent='تم العثور على غرفة الأجراس';bellPicker();return}
   bellPhoneUI(false)
@@ -401,7 +392,7 @@ function bellPicker(){
   ['A','B'].forEach(t=>{const e=document.createElement('button');e.className='chip'+(BT==t?' on':'');e.textContent=String(BG.NM[t]).slice(0,14);e.style.borderColor=t=='A'?CA:CB;e.onclick=()=>{BT=t;bellPicker()};c.appendChild(e)});
   $('jbg').disabled=!BT
 }
-function bellJoinGo(){if(!BG||!BT||!BRM)return;BJ=1;BRM.presence({role:'bp',t:BT,pn:$('jbn').value.trim().slice(0,14)});show('bp');bellPhoneUI(false)}
+function bellJoinGo(){if(!BG||!BT||!BRM)return;BJ=1;BRM.presence({role:'bp',t:BT,pn:$('jbn').value.trim().slice(0,14)});show('bp');bellPhoneUI(false);clearInterval(BTP);BTP=setInterval(()=>{if(BG&&BJ)bellPhoneUI(false)},500)}
 function bellPhoneUI(lost){
   const g=BG,b=$('bpb');if(!g||!BT)return;
   const q=g.q&&g.q.open?g.q:null,by=q&&(q.by=='A'||q.by=='B')?q.by:'',o=q?String(q.o||'').replace(/[^AB]/g,''):'';
@@ -411,13 +402,13 @@ function bellPhoneUI(lost){
   if(lost)st='انقطع الاتصال بالمقدّم…';
   else if(!q)st='بانتظار السؤال…';
   else if(by)st=by==BT?'ضغط فريقكم — جاوبوا!':'ضغط '+String(g.NM[by]).slice(0,14)+' أولًا';
-  else if(o.includes(BT))st='أُوقف جرس فريقكم في هذا السؤال';
-  else{st='اضغط الجرس!';en=true}
+  else if(o.includes(BT)){const ls=(q.ls&&q.ls[BT])||0,lf=ls?Math.max(0,Math.ceil(ls-(Date.now()-(g.rt||0))/1000)):0;st=lf>0?'أُوقف جرس فريقكم — يفتح بعد '+lf+' ث':'أُوقف جرس فريقكم في هذا السؤال'}
+  else{st=q.fr?'الأجراس مفتوحة للجميع — اضغط!':'اضغط الجرس!';en=true}
   b.disabled=!en;$('bps').textContent=st;
   const key=q&&by?(by+'|'+o+'|'+q.id):'';if(key&&key!==BLK2){beep();try{navigator.vibrate&&navigator.vibrate(by==BT?[120,60,120]:60)}catch(e){}}BLK2=key
 }
 function bellPress(){if(!BRM||!BG||!BT||$('bpb').disabled)return;const q=BG.q;if(!q||!q.open)return;BRM.presence({bell:{n:++BN2,t:BT,k:q.id}});try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
-function bellLeave(quiet){try{BRM&&BRM.leave()}catch(e){}BRM=null;BG=null;BJ=0;BT='';LOCKC=0;BLK2='';if(!quiet)toStart()}
+function bellLeave(quiet){clearInterval(BTP);try{BRM&&BRM.leave()}catch(e){}BRM=null;BG=null;BJ=0;BT='';LOCKC=0;BLK2='';if(!quiet)toStart()}
 
 let SND=1,AC=null,LOC=-1,SQK='',IEK='',TMFIRST=0;
 try{SND=localStorage.getItem('hq_snd')=='0'?0:1}catch(e){}
@@ -448,6 +439,41 @@ function showGreeting(){wlShow(false,'مرحباً بكم في لعبة حلبة
 function openWelcome(){wlShow(true,'كيف تلعب؟')}
 function closeWelcome(){$('wl').classList.remove('on')}
 function hlThb(){const b=$('thb');b.classList.remove('hl');void b.offsetWidth;b.classList.add('hl');setTimeout(()=>b.classList.remove('hl'),3800)}
+
+let MYPN='',HTEAM='S',HANDN='',HSEEN=0,BHOLD=30,BLT=[],BTI=0,BTP=0,BRK='',BRT=0,BLRT={k:'',t:0};
+function bltClear(){BLT.forEach(clearTimeout);BLT=[]}
+function blrt(b){const k=(b.id||0)+'|'+JSON.stringify(b.ls||{});if(k!==BLRT.k)BLRT={k:k,t:Date.now()};return BLRT.t}
+function blStamp(){const b=BLS;if(!b)return;const now=Date.now(),ls={};['A','B'].forEach(t=>{if(b.o.includes(t)&&b.lk&&b.lk[t])ls[t]=Math.max(0,Math.ceil((b.lk[t]-now)/1000))});b.ls=ls}
+function bellLeft(b,t){
+  if(!b||!b.o||!b.o.includes(t))return 0;
+  if(ON&&!HOST){const s=b.ls&&b.ls[t];if(!s)return 0;return Math.max(0,Math.ceil(s-(Date.now()-(b.rt||0))/1000))}
+  return b.lk&&b.lk[t]?Math.max(0,Math.ceil((b.lk[t]-Date.now())/1000)):0
+}
+function bellReopen(id,t){const b=BLS;if(!b||b.id!==id||!b.o.includes(t))return;b.o=b.o.replace(t,'');if(b.lk)delete b.lk[t];bellUI();if(ON&&HOST)pub();else blSync()}
+function bellUI(){
+  const z=$('bellz'),b=blSrc();
+  if(!b||!b.on||!b.rdy||BO||!$('ov').classList.contains('on')){z.classList.remove('on');if(BTI){clearInterval(BTI);BTI=0}return}
+  z.classList.add('on');z.querySelector('.bl2').style.display=(!ON&&BRN>0)?'none':'';
+  const by=b.by||'',o=b.o||'',cl=ON&&!HOST;let lock=0;
+  ['A','B'].forEach(t=>{const e=$('bell'+t),lf=bellLeft(b,t);if(lf>0)lock=1;
+    e.style.display=(cl&&MYR!=t)?'none':'';
+    e.innerHTML=BELLI+'<span>'+esc(NM[t])+(lf>0?' — يفتح بعد '+lf+' ث':'')+'</span>';
+    e.classList.toggle('rung',by==t);e.disabled=!!by||o.includes(t)||(cl&&MYR!=t)});
+  let st;
+  if(by)st=(cl&&MYR==by)?'ضغط فريقكم — جاوبوا الآن!':NM[by]+(b.w?' ('+b.w+')':'')+' ضغط الجرس'+(cl?'':' — يجاوب الآن');
+  else if(o){const lf=Math.max(bellLeft(b,'A'),bellLeft(b,'B'));st='أخطأ '+o.split('').map(t=>NM[t]).join(' و ')+(lf>0?' — يفتح الجرس بعد '+lf+' ث':' — الجرس للفريق الآخر')}
+  else if(b.fr)st='أخطأ الفريقان — الأجراس مفتوحة للجميع، اضغط أولًا';else st='اضغط جرس فريقك أولًا لتحجز الإجابة';
+  $('bst').textContent=st;$('bjg').classList.toggle('on',!!by&&(!ON||HOST));
+  if(lock&&!BTI)BTI=setInterval(bellUI,500);if(!lock&&BTI){clearInterval(BTI);BTI=0}
+}
+function bellJudge(v){const b=BLS;if(!b||!b.by||(ON&&!HOST))return;if(v){res(b.by);return}
+  const t=b.by;b.by='';b.w='';
+  if(!b.fr){
+    if(!b.wc){b.wc=1;b.o+=t;if(BHOLD>0){b.lk=b.lk||{};b.lk[t]=Date.now()+BHOLD*1000;BLT.push(setTimeout(()=>bellReopen(b.id,t),BHOLD*1000))}}
+    else{b.o='';b.lk={};b.fr=1;bltClear()}
+  }
+  bellUI();if(ON&&HOST)pub();else blSync()}
+function reQ(){if(ON&&!HOST)return;if(cur==null||BO||!$('ov').classList.contains('on'))return;clearTimeout(spinT);bltClear();if(ON&&HOST){Qs=null;pub()}else{CURQ=null;bcs({t:'close'})}BLS=null;blSync();bellUI();openQ(cur)}
 const GN=['عصري هادئ','جريء ومرح'],PV={bento:'#0b0d12',minimal:'#f6f7f9',aurora:'#7c3aed',neon:'#05060d',pixel:'#1a1c2c',comic:'#ffe14d',scrap:'#d8bf98'};
 function stepR(d){RN=Math.max(1,Math.min(15,RN+d));swatches()}
 function stepN(d){N=Math.max(4,Math.min(9,N+d));szChips()}
@@ -477,8 +503,8 @@ function showStart(){$('tms').style.display=SM=='host'?'none':'';$('gob').innerH
 function go(){SM=='host'?hostCreate():begin()}
 function buildP(){P={};Object.keys(D).forEach(k=>D[k].forEach(s=>{const[q,a]=s.split('|');(P[lt(a)]=P[lt(a)]||[]).push([q,a,k])}))}
 function leaveRoom(){brStop();bellLeave(true);graceOff();ihLeave();try{RM&&RM.leave()}catch(e){}RM=null;ON=0;HOST=0;JOINED=0;GS=null;CC='';Qs=null;RSd=null;MYR='S';document.body.classList.remove('cl')}
-function snap(){return{ph:PH,sl:SL,N:N,RN:RN,round:round,rw:rw,o:(owner||[]).map(x=>x||'-').join(''),c:(cells||[]).join(''),turn:turn,over:over?1:0,NM:NM,CA:CA,CB:CB,q:Qs,rs:RSd,nS:nspec,tm:TMEM,mn:MN}}
-function pub(){if(ON&&HOST&&RM){RM.presence({g:snap()}).catch(()=>{});try{localStorage.setItem('hq_resume',JSON.stringify({c:CODE,t:Date.now(),g:snap()}))}catch(e){}}}
+function snap(){return{ph:PH,sl:SL,N:N,RN:RN,round:round,rw:rw,o:(owner||[]).map(x=>x||'-').join(''),c:(cells||[]).join(''),turn:turn,over:over?1:0,NM:NM,CA:CA,CB:CB,q:Qs,rs:RSd,nS:nspec,tm:TMEM,mn:MN,bz:BLON?1:0,bh:BHOLD,bo:BO?1:0}}
+function pub(){if(ON&&HOST&&RM){blStamp();RM.presence({g:snap()}).catch(()=>{});try{localStorage.setItem('hq_resume',JSON.stringify({c:CODE,t:Date.now(),g:snap()}))}catch(e){}}}
 const ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},{urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}];
 function peerRoom(name,host){
   return new Promise((resolve,reject)=>{
@@ -535,7 +561,7 @@ function hostPeers(ch){
   if(!HOST||!RM)return;
   if(!ch||![...ch.joined,...ch.updated,...ch.left].some(p=>!p.isMe))return;
   const ps=RM.peers().filter(p=>!p.isMe),me0=RM.peers().find(p=>p.isMe);
-  if(ps.some(p=>p.presence&&p.presence.role=='host'&&me0&&p.presence.took===me0.peer)){stepDown();return}
+  if(ps.some(p=>p.presence&&p.presence.role=='host'&&me0&&HANDN&&p.presence.took&&p.presence.took.f===me0.peer&&p.presence.took.n===HANDN)){stepDown();return}
   const mem={A:[],B:[]};
   [...ps].sort((x,y)=>x.peer<y.peer?-1:1).forEach(p=>{const w=p.presence.want;if(w=='A'||w=='B')mem[w].push(p)});
   ['A','B'].forEach(t=>{const cur=mem[t].find(p=>p.peer==SL[t]);SL[t]=cur?cur.peer:((mem[t].find(p=>p.presence.tn)||mem[t][0]||{}).peer||null);
@@ -571,15 +597,15 @@ function renderJoin(g){
   COL.forEach(k=>{if(k==other)return;const d=document.createElement('div');d.className='dotc'+(JC==k?' on':'');d.style.background=k;d.onclick=()=>{JC=k;renderJoin(GS)};sw.appendChild(d)})
 }
 function joinGo(){
-  if(!GS)return;MYR=JR;JT=Date.now();JOINED=1;document.body.classList.add('cl');
+  if(!GS)return;MYR=JR;MYPN=$('jnm').value.trim().slice(0,14);JT=Date.now();JOINED=1;document.body.classList.add('cl');
   RM.presence({role:JR,want:JR=='S'?null:JR,pn:$('jnm').value.trim().slice(0,14),tn:$('jtn').value.trim().slice(0,14),col:JC});clientPeers();
 }
 function clientPeers(){
   if(!RM||HOST)return;
   const h=RM.peers().find(p=>p.presence&&p.presence.role=='host'&&p.presence.code==CODE);
   if(!h){if(JOINED)graceOn();return}
-  const me1=RM.peers().find(p=>p.sameTab),hp=me1&&RM.peers().find(p=>p.presence&&p.presence.role=='host'&&p.presence.code==CODE&&p.presence.hand&&p.presence.hand.to===me1.peer&&Date.now()-p.presence.hand.n<30000);
-  if(hp&&JOINED&&hp.presence.g){becomeHost(hp.presence.g,hp.peer);return}
+  const me1=RM.peers().find(p=>p.sameTab),hp=me1&&RM.peers().find(p=>p.presence&&p.presence.role=='host'&&p.presence.code==CODE&&p.presence.hand&&p.presence.hand.to===me1.peer&&p.presence.hand.n!==HSEEN);
+  if(hp&&JOINED&&hp.presence.g){HSEEN=hp.presence.hand.n;becomeHost(hp.presence.g,hp.peer,hp.presence.hand.n);return}
   graceOff();const g=h.presence.g;if(!g||!g.sl)return;GS=g;
   if(!JOINED){$('jm').textContent='تم العثور على الغرفة';renderJoin(g);return}
   const me=RM.peers().find(p=>p.sameTab);
@@ -597,7 +623,7 @@ function applySnap(g){
   rw={A:n2(g.rw.A,0,99),B:n2(g.rw.B,0,99)};turn=ab(g.turn)||'A';over=!!g.over;owner=[...String(g.o)].map(ab);
   show('game');upd();
   const q=g.q;
-  if(q){$('L').textContent=String(q.l).slice(0,2);$('q').textContent=String(q.t).slice(0,200);const hn=$('hn');hn.disabled=true;hn.style.display=q.h==1?'':'none';if(q.h==1)hn.textContent=String(q.ty).slice(0,20)||'عام';$('ansc').textContent=q.a?String(q.a).slice(0,60):'';showPg(1);$('ov').classList.add('on');if(q.bl&&typeof q.bl=='object'){q.bl={on:q.bl.on==1?1:0,rdy:1,id:+q.bl.id||0,by:ab(q.bl.by)||'',o:String(q.bl.o||'').replace(/[^AB]/g,'').slice(0,2),w:String(q.bl.w||'').slice(0,14)}}}else $('ov').classList.remove('on');
+  if(q){$('L').textContent=String(q.l).slice(0,2);$('q').textContent=String(q.t).slice(0,200);const hn=$('hn');hn.disabled=true;hn.style.display=q.h==1?'':'none';if(q.h==1)hn.textContent=String(q.ty).slice(0,20)||'عام';$('ansc').textContent=q.a?String(q.a).slice(0,60):'';showPg(1);$('ov').classList.add('on');if(q.bl&&typeof q.bl=='object'){q.bl={on:q.bl.on==1?1:0,rdy:1,id:+q.bl.id||0,by:ab(q.bl.by)||'',o:String(q.bl.o||'').replace(/[^AB]/g,'').slice(0,2),w:String(q.bl.w||'').slice(0,14),ls:{A:+(q.bl.ls&&q.bl.ls.A)||0,B:+(q.bl.ls&&q.bl.ls.B)||0},rt:blrt(q.bl),fr:q.bl.fr==1?1:0}}}else $('ov').classList.remove('on');
   bellUI();{const bk=q&&q.bl&&q.bl.by?(q.t+'|'+q.bl.by+'|'+q.bl.o):'';if(bk&&bk!==BLK)beep();BLK=bk}{const qk=q?(q.l+'|'+q.t):'';if(qk&&qk!==SQK)sfx('reveal');SQK=qk}
   const r=g.rs;
   if(r){const w=ab(r.w);$('rsI').innerHTML=IC[w?(r.dn?'trophy':'star'):'eq'];$('rsT').textContent=w?NM[w]:'تعادل';$('rsT').style.color=w?(w=='A'?'var(--a)':'var(--b)'):'';$('rsS').textContent=!w?'انتهت الجولة بالتعادل':r.dn?'فاز بالمباراة!':'فاز بالجولة '+(+r.r||round);$('rsC').textContent=String(r.s).slice(0,60);
@@ -714,7 +740,7 @@ async function hostResume(){let d=null;try{d=JSON.parse(localStorage.getItem('hq
   let ok=false;try{RM=await R.join('hq'+CODE);ok=true}catch(e){}
   for(let i=0;i<5&&!ok;i++){try{RM=await R.join('hq'+CODE,{host:true});ok=true}catch(e){await new Promise(r=>setTimeout(r,1500))}}
   if(!ok){alert('تعذّرت استعادة الغرفة، حاول بعد قليل.');return}
-  const g=d.g;ON=1;HOST=1;buildP();PH=g.ph;SL={A:null,B:null};TMEM={A:[],B:[]};MN={A:[],B:[]};LP={};Qs=null;RSd=null;rwin=null;nspec=0;NM=g.NM;CA=g.CA;CB=g.CB;applyColors();N=g.N;RN=g.RN;
+  const g=d.g;ON=1;HOST=1;buildP();PH=g.ph;SL={A:null,B:null};TMEM={A:[],B:[]};MN={A:[],B:[]};LP={};Qs=null;RSd=null;rwin=null;nspec=0;BLON=g.bz?1:0;BHOLD=g.bh==null?30:+g.bh||0;BO=!!g.bo;NM=g.NM;CA=g.CA;CB=g.CB;applyColors();N=g.N;RN=g.RN;
   RM.presence({role:'host',code:CODE});RM.onPeers(hostPeers);
   if(g.ph=='lobby'){show('lb');renderLobby(snap());pub()}
   else{round=g.round;FC=[...g.c];newGame();FC=null;rw=g.rw;turn=g.turn;over=!!g.over;owner=[...g.o].map(x=>x=='A'||x=='B'?x:null);show('game');upd()}
@@ -734,19 +760,19 @@ function modMsg(m){
   else if(m.t=='hint'){if(!$('hn').disabled)hint()}
   else if(m.t=='showans'){$('ansc').textContent=$('ans').dataset.a||''}
   else if(m.t=='bj'&&!ON){bellJudge(m.v?1:0)}
+  else if(m.t=='rq'&&!ON&&$('ov').classList.contains('on')){reQ()}
   else if(m.t=='res'&&!ON&&$('ov').classList.contains('on'))res(m.w=='A'||m.w=='B'?m.w:null)}
 function mdSend(m){bcs(m);if(m.t=='res'){$('mdq').style.display='none';$('mdw').style.display=''}}
 function mdHint(){const h=$('mdH');h.textContent=h.dataset.ty||'عام';h.disabled=true;bcs({t:'hint'})}
 let HDL=[];
 function hdClose(){$('hd').classList.remove('on')}
-function openHD(){if(!(ON&&HOST&&RM))return;const sole=id=>['A','B'].some(t=>TMEM[t].length==1&&TMEM[t][0]==id);
-  const ps=RM.peers().filter(p=>!p.isMe&&p.presence&&['A','B','S'].includes(p.presence.role));HDL=ps.map(p=>sole(p.peer)?null:p.peer);
-  $('hdl').innerHTML=ps.length?ps.map((p,i)=>{const r=p.presence.role,nm=String(p.presence.pn||p.presence.name||'لاعب').slice(0,14),lab=esc(nm)+(r=='S'?' (مشاهد)':' ('+esc(NM[r])+')');return '<button class="btn" style="width:100%"'+(HDL[i]?'':' disabled')+' onclick="hostHand('+i+')">'+lab+(HDL[i]?'':' — وحيد في فريقه')+'</button>'}).join(''):'<div class="cap">لا يوجد أحد لنقل المقدّم إليه.</div>';
+function openHD(){if(!(ON&&HOST&&RM))return;const ps=RM.peers().filter(p=>!p.isMe&&p.presence&&['A','B','S'].includes(p.presence.role));HDL=ps.map(p=>p.peer);
+  $('hdl').innerHTML=ps.length?ps.map((p,i)=>{const r=p.presence.role,nm=String(p.presence.pn||p.presence.name||'لاعب').slice(0,14),lab=esc(nm)+(r=='S'?' (مشاهد)':' ('+esc(NM[r])+')');return '<button class="btn" style="width:100%"'+(HDL[i]?'':' disabled')+' onclick="hostHand('+i+')">'+lab+(HDL[i]?'':' — لا يمكن: وحيد في فريقه')+'</button>'}).join(''):'<div class="cap">لا يوجد أحد لنقل المقدّم إليه.</div>';
   $('hd').classList.add('on')}
-function hostHand(i){const id=HDL[i];if(!id||!RM)return;RM.presence({hand:{to:id,n:Date.now()}});hdClose();setTimeout(()=>{if(HOST&&RM)RM.presence({hand:null})},8000)}
-function stepDown(){HOST=0;MYR='S';JOINED=1;GS=null;CC='';document.body.classList.add('cl');RM.presence({role:'S',code:null,g:null,hand:null,want:null,name:'',pn:'المقدّم السابق',tn:'',col:null});RM.onPeers(clientPeers);['ov','rs','fx'].forEach(k=>$(k).classList.remove('on'));clientPeers()}
-function becomeHost(g,from){HOST=1;ON=1;PH=g.ph;SL=g.sl;TMEM=g.tm||{A:[],B:[]};MN=g.mn||{A:[],B:[]};LP={};LB={};RM.peers().forEach(p=>{const pk=p.presence&&p.presence.pick;if(pk)LP[p.peer]=pk.n;const bl=p.presence&&p.presence.bell;if(bl)LB[p.peer]=bl.n});Qs=null;RSd=g.rs||null;nspec=+g.nS||0;MYR='S';JOINED=0;document.body.classList.remove('cl');buildP();RM.onPeers(hostPeers);
-  RM.presence({role:'host',code:CODE,g:snap(),hand:null,took:from,name:null,want:null});
+function hostHand(i){const id=HDL[i];if(!id||!RM)return;{const tp=RM.peers().find(x=>x.peer===id);const w=tp&&tp.presence&&tp.presence.want;HTEAM=(w=='A'||w=='B')?w:'S'}HANDN=Date.now()+'-'+Math.random().toString(36).slice(2,7);RM.presence({hand:{to:id,n:HANDN}});hdClose();setTimeout(()=>{if(HOST&&RM)RM.presence({hand:null})},8000)}
+function stepDown(){const t=HTEAM,nm=t=='S'?'':NM[t],cl=t=='S'?null:(t=='A'?CA:CB);HTEAM='S';HOST=0;HANDN='';MYR=t;JT=Date.now();JOINED=1;GS=null;CC='';document.body.classList.add('cl');RM.presence({role:t,code:null,g:null,hand:null,want:t=='S'?null:t,name:'',pn:MYPN||'المقدّم السابق',tn:nm,col:cl});RM.onPeers(clientPeers);['ov','rs','fx'].forEach(k=>$(k).classList.remove('on'));clientPeers()}
+function becomeHost(g,from,hn){HOST=1;ON=1;BLON=g.bz?1:0;BHOLD=g.bh==null?30:+g.bh||0;BO=!!g.bo;PH=g.ph;SL=g.sl;TMEM=g.tm||{A:[],B:[]};MN=g.mn||{A:[],B:[]};LP={};LB={};RM.peers().forEach(p=>{const pk=p.presence&&p.presence.pick;if(pk)LP[p.peer]=pk.n;const bl=p.presence&&p.presence.bell;if(bl)LB[p.peer]=bl.n});Qs=null;RSd=g.rs||null;nspec=+g.nS||0;MYR='S';JOINED=0;document.body.classList.remove('cl');buildP();RM.onPeers(hostPeers);
+  RM.presence({role:'host',code:CODE,g:snap(),hand:null,took:{f:from,n:String(hn||'')},name:null,want:null});
   if(RSd){const n=$('rsN'),dn=!!RSd.dn;n.textContent=dn?'مباراة جديدة':'انتقل للجولة التالية ◀';n.onclick=()=>{closeRS();if(dn)newMatch();else{round++;newGame()}};$('rsTr').style.display=''}
   hostPeers({joined:[],updated:[{isMe:false}],left:[]})}
 let LIB=null,LQ={l:'',c:'',s:'',n:40};
@@ -777,7 +803,7 @@ function fixCell(mode){
 function showPg(n){const t=n==3;$('pg1').style.display=n==2?'none':'';$('pg2').style.display=n==1||n==4?'none':'';$('sh').style.display=(t||n==4||BO)?'none':'';$('L2').style.display=$('q2').style.display=$('bk').style.display=t?'none':'';$('sh2').style.display=n==4?'':'none'}
 function goAns(){$('ans').textContent=$('ans').dataset.a||'';$('shAll').style.display=ON&&HOST&&!BO?'':'none';showPg(2)}
 function shareAns(){if(ON&&HOST&&Qs){Qs.a=$('ans').dataset.a;pub()}}
-function closeQ(){clearTimeout(spinT);$('ansc').textContent='';BLS=null;$('q').classList.remove('spin');$('ov').classList.remove('on');Qs=null;bellUI();blSync();if(!ON){CURQ=null;bcs({t:'close'})}if(ON&&HOST)pub()}
+function closeQ(){clearTimeout(spinT);$('ansc').textContent='';bltClear();BLS=null;$('q').classList.remove('spin');$('ov').classList.remove('on');Qs=null;bellUI();blSync();if(!ON){CURQ=null;bcs({t:'close'})}if(ON&&HOST)pub()}
 function res(w){
   closeQ();if(!w)sfx('none');
   if(w){turn=w;owner[cur]=w;upd();if(win(w)){endRound(w);return}}
