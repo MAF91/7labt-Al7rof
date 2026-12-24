@@ -391,7 +391,7 @@ async function bellJoinCheck(c){
   BCODE=c;BG=null;BJ=0;$('jm').textContent='جارٍ البحث…';$('jb').style.display='none';
   const R=await getRoom();if(!R){$('jm').textContent='الأونلاين غير متاح: تأكد من الإنترنت أو من تسجيل الدخول';return}
   try{BRM&&BRM.leave()}catch(e){}
-  try{BRM=await R.join('hb'+c)}catch(e){$('jm').textContent=(e&&e.type=='peer-unavailable')?'لا توجد غرفة أجراس بهذا الكود':'تعذّر الدخول للغرفة';return}
+  try{BRM=await R.join('hb'+c)}catch(e){$('jm').textContent=(e&&e.type=='peer-unavailable')?'لا توجد غرفة أجراس بهذا الكود':joinErr(e);return}
   BRM.presence({role:'bj'});BRM.onPeers(bellClientPeers);
   setTimeout(()=>{if(!BG&&!BJ)$('jm').textContent='لا توجد غرفة أجراس بهذا الكود'},5000)
 }
@@ -490,6 +490,8 @@ function bellJudge(v){const b=BLS;if(!b||!b.by||(ON&&!HOST))return;if(v){res(b.b
   }
   bellUI();if(ON&&HOST)pub();else blSync()}
 function reQ(){if(ON&&!HOST)return;if(cur==null||BO||!$('ov').classList.contains('on'))return;clearTimeout(spinT);bltClear();if(ON&&HOST){Qs=null;pub()}else{CURQ=null;bcs({t:'close'})}BLS=null;blSync();bellUI();openQ(cur)}
+
+function joinErr(e){const t=(e&&(e.type||e.message))||'?',m=t=='peer-unavailable'?'لا توجد غرفة بهذا الرمز، أو أن المقدّم أغلق الصفحة أو انقطع اتصاله':t=='timeout'?'انتهت مهلة الاتصال بالمقدّم — قد تمنع شبكتك الاتصال المباشر، جرّب شبكة أخرى (واي فاي أو بيانات الجوال)':(t=='network'||t=='server-error'||t=='socket-error'||t=='socket-closed')?'تعذّر الاتصال بخادم الغرف، تأكد من الإنترنت وأعد المحاولة':t=='nopeer'?'لم تُحمَّل مكتبة الاتصال، عطّل مانع الإعلانات أو جرّب شبكة أخرى ثم أعد تحميل الصفحة':(t=='webrtc'||t=='browser-incompatible')?'متصفحك أو شبكتك لا تدعم الاتصال المباشر':'تعذّر الدخول للغرفة';return m+' ['+t+']'}
 const GN=['عصري هادئ','جريء ومرح'],PV={bento:'#0b0d12',minimal:'#f6f7f9',aurora:'#7c3aed',neon:'#05060d',pixel:'#1a1c2c',comic:'#ffe14d',scrap:'#d8bf98'};
 function stepR(d){RN=Math.max(1,Math.min(15,RN+d));swatches()}
 function stepN(d){N=Math.max(4,Math.min(9,N+d));szChips()}
@@ -525,14 +527,17 @@ const ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:global.stun.twilio.
 function peerRoom(name,host){
   return new Promise((resolve,reject)=>{
     if(typeof Peer=='undefined'){reject(new Error('nopeer'));return}
-    let me=null,conn=null,snap={},prev={},cbs=[],conns={},tm=null,seq=0,lastP={},dead=false,okd=false,dl=0;const pres={},upd={};
+    let me=null,conn=null,snap={},prev={},cbs=[],conns={},tm=null,seq=0,lastP={},dead=false,okd=false,dl=0,wd=null,vis=null,jt=null,tries=0,doConnect=null;const pres={},upd={};
     const cfg={config:{iceServers:ICE}};
     const P=host?new Peer('halbat-'+name,cfg):new Peer(undefined,cfg);
+    const rec=()=>{if(!dead&&P.disconnected&&!P.destroyed)try{P.reconnect()}catch(e){}};
+    wd=setInterval(()=>{if(dead){clearInterval(wd);return}rec()},4000);vis=()=>{if(document.visibilityState!='hidden')rec()};document.addEventListener('visibilitychange',vis);window.addEventListener('online',vis);
+    if(!host)jt=setTimeout(()=>{if(!okd&&!dead){dead=true;clearInterval(wd);try{P.destroy()}catch(x){}reject(Object.assign(new Error('timeout'),{type:'timeout'}))}},window.JOINTO||20000);
     const api={
       peers(){return Object.keys(snap).map(id=>({peer:id,presence:snap[id].p||{},updatedAt:snap[id].u||0,isMe:id===me,sameTab:id===me}))},
       onPeers(cb){cbs.push(cb);setTimeout(()=>{const o=api.peers();if(o.length)cb({joined:o,updated:[],left:[]})},0)},
       presence(v){if(host)setPres(me,v);else{Object.assign(lastP,v);if(conn&&conn.open)conn.send({t:'p',v:v})}return Promise.resolve()},
-      leave(){dead=true;try{P.destroy()}catch(e){}}
+      leave(){dead=true;clearInterval(wd);clearTimeout(jt);if(vis){document.removeEventListener('visibilitychange',vis);window.removeEventListener('online',vis)}try{P.destroy()}catch(e){}}
     };
     function emit(){
       const o=api.peers(),ids={},ch={joined:[],updated:[],left:[]};
@@ -543,33 +548,50 @@ function peerRoom(name,host){
     }
     function bc(){clearTimeout(tm);tm=setTimeout(()=>{const s={};Object.keys(pres).forEach(id=>s[id]={p:pres[id],u:upd[id]});snap=s;emit();Object.keys(conns).forEach(id=>{const c=conns[id];if(c.open)c.send({t:'s',s:s})})},40)}
     function setPres(id,v){if(!v||typeof v!='object')return;pres[id]=Object.assign({},pres[id]||{},v);upd[id]=++seq;bc()}
-    P.on('error',e=>{reject(e);if(!host&&okd)retry()});P.on('disconnected',()=>{if(!dead&&!host){try{P.reconnect()}catch(e){}}});
+    P.on('error',e=>{const t=e&&e.type,up=host?!!me:okd;
+      if(up){if(!host)retry();return}
+      if(!host&&t=='peer-unavailable'&&tries<3){tries++;setTimeout(()=>{if(!dead&&!okd)try{doConnect()}catch(x){}},2500);return}
+      dead=true;clearInterval(wd);clearTimeout(jt);try{P.destroy()}catch(x){}reject(e)});
+    P.on('disconnected',()=>{if(dead)return;setTimeout(rec,host?600:0)});
     if(host){
-      P.on('open',id=>{me=id;pres[me]={};upd[me]=++seq;bc();resolve(api)});
+      P.on('open',id=>{if(me){bc();return}me=id;pres[me]={};upd[me]=++seq;bc();resolve(api)});
       P.on('connection',c=>{
         c.on('open',()=>{conns[c.peer]=c;if(!pres[c.peer]){pres[c.peer]={};upd[c.peer]=++seq}bc()});
         c.on('data',d=>{if(d&&d.t=='p')setPres(c.peer,d.v)});
         c.on('close',()=>{delete conns[c.peer];delete pres[c.peer];delete upd[c.peer];bc()});
         c.on('error',()=>{})})
     }else{
-      const wire=c=>{conn=c;c.on('open',()=>{dl=0;if(!okd){okd=true;resolve(api)}else if(Object.keys(lastP).length)c.send({t:'p',v:lastP})});c.on('data',d=>{if(d&&d.t=='s'){snap=d.s||{};emit()}});c.on('close',()=>{snap={};emit();retry()});c.on('error',()=>{})};
+      const wire=c=>{conn=c;c.on('open',()=>{dl=0;if(!okd){okd=true;clearTimeout(jt);resolve(api)}else if(Object.keys(lastP).length)c.send({t:'p',v:lastP})});c.on('data',d=>{if(d&&d.t=='s'){snap=d.s||{};emit()}});c.on('close',()=>{snap={};emit();retry()});c.on('error',()=>{})};
       function retry(){if(dead||host)return;if(!dl)dl=Date.now()+300000;if(Date.now()>dl)return;setTimeout(()=>{if(!dead)try{wire(P.connect('halbat-'+name,{reliable:true}))}catch(e){retry()}},3000)}
-      globalThis.__retry=retry;
-      P.on('open',id=>{me=id;wire(P.connect('halbat-'+name,{reliable:true}))})
+      globalThis.__retry=retry;doConnect=()=>wire(P.connect('halbat-'+name,{reliable:true}));
+      P.on('open',id=>{me=id;if(conn&&conn.open)return;wire(P.connect('halbat-'+name,{reliable:true}))})
     }
   })
 }
+
+async function ensurePeer(){
+  if(typeof Peer!='undefined')return true;
+  for(const u of ['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js']){
+    try{await new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s);setTimeout(rej,8000)})}catch(e){}
+    if(typeof Peer!='undefined')return true}
+  return false}
+async function peerRoomR(name,host){
+  let last;
+  for(let i=0;i<3;i++){
+    try{return await peerRoom(name,host)}catch(e){last=e;const t=e&&e.type;if(!(t=='network'||t=='server-error'||t=='socket-error'||t=='socket-closed'))break;await new Promise(r=>setTimeout(r,1500))}
+  }
+  throw last}
 async function getRoom(){
   try{
     if(typeof claude!='undefined')return await claude.use('room');
-    if(typeof Peer!='undefined')return{join:(n,o)=>peerRoom(n,!!(o&&o.host))};
+    if(await ensurePeer())return{join:(n,o)=>peerRoomR(n,!!(o&&o.host))};
   }catch(e){}
   return null
 }
 async function hostCreate(){
   const a='abcdefghjkmnpqrstuvwxyz23456789';CODE='';for(let i=0;i<5;i++)CODE+=a[Math.floor(Math.random()*a.length)];
-  const R=await getRoom();if(!R){alert('تعذّر الاتصال بخدمة الأونلاين، تأكد من الإنترنت وحاول مجددًا.');return}
-  try{RM=await R.join('hq'+CODE,{host:true})}catch(e){alert('تعذّر إنشاء الغرفة، حاول مرة أخرى.');return}
+  const R=await getRoom();if(!R){alert(joinErr({type:'nopeer'}));return}
+  try{RM=await R.join('hq'+CODE,{host:true})}catch(e){alert('تعذّر إنشاء الغرفة: '+joinErr(e));return}
   ON=1;HOST=1;PH='lobby';SL={A:null,B:null};LP={};NM={A:'الفريق الأول',B:'الفريق الثاني'};owner=null;cells=null;rwin=null;
   RM.presence({role:'host',code:CODE});RM.onPeers(hostPeers);show('lb');renderLobby(snap());pub();
 }
@@ -600,10 +622,10 @@ function hostStart(){if(!(SL.A&&SL.B))return;buildP();PH='play';LP={};LB={};RM.p
 async function joinCheck(){
   {const c0=$('jc').value.trim().toLowerCase();if(/^[a-z][0-9]{3}$/.test(c0)){bellJoinCheck(c0);return}}CODE=$('jc').value.trim().toLowerCase();if(CODE.length<4){$('jm').textContent='اكتب رمز الغرفة';return}
   $('jm').textContent='جارٍ البحث…';GS=null;
-  const R=await getRoom();if(!R){$('jm').textContent='تعذّر الاتصال بخدمة الأونلاين، تأكد من الإنترنت.';return}
-  try{RM=await R.join('hq'+CODE)}catch(e){$('jm').textContent=e&&e.type=='peer-unavailable'?'لا توجد غرفة بهذا الرمز':'تعذّر الدخول للغرفة';return}
+  const R=await getRoom();if(!R){$('jm').textContent=joinErr({type:'nopeer'});return}
+  try{RM=await R.join('hq'+CODE)}catch(e){$('jm').textContent=joinErr(e);return}
   ON=1;HOST=0;RM.presence({role:'J'});RM.onPeers(clientPeers);
-  setTimeout(()=>{if(!GS&&!JOINED)$('jm').textContent='لا توجد غرفة بهذا الرمز'},5000);
+  setTimeout(()=>{if(!GS&&!JOINED)$('jm').textContent='اتصل الجهاز لكن لم يصل رد من المقدّم — تأكد أن المقدّم فاتح الصفحة، أو جرّب شبكة أخرى [no-reply]'},7000);
 }
 function renderJoin(g){
   $('jr').style.display='';const c=$('jrc');c.innerHTML='';
