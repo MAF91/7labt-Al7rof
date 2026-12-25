@@ -520,14 +520,14 @@ function goHost(){SM='host';showStart()}
 function showStart(){$('tms').style.display=SM=='host'?'none':'';$('gob').innerHTML=PLAYI+' '+(SM=='host'?'إنشاء الغرفة':'ابدأ اللعب');show('start');chips()}
 function go(){SM=='host'?hostCreate():begin()}
 function buildP(){P={};Object.keys(D).forEach(k=>D[k].forEach(s=>{const[q,a]=s.split('|');(P[lt(a)]=P[lt(a)]||[]).push([q,a,k])}))}
-function leaveRoom(){brStop();bellLeave(true);graceOff();ihLeave();try{RM&&RM.leave()}catch(e){}RM=null;ON=0;HOST=0;JOINED=0;GS=null;CC='';Qs=null;RSd=null;MYR='S';document.body.classList.remove('cl')}
+function leaveRoom(){stampRoom();JW++;brStop();bellLeave(true);graceOff();ihLeave();try{RM&&RM.leave()}catch(e){}RM=null;ON=0;HOST=0;JOINED=0;GS=null;CC='';Qs=null;RSd=null;MYR='S';document.body.classList.remove('cl')}
 function snap(){return{ph:PH,sl:SL,N:N,RN:RN,round:round,rw:rw,o:(owner||[]).map(x=>x||'-').join(''),c:(cells||[]).join(''),turn:turn,over:over?1:0,NM:NM,CA:CA,CB:CB,q:Qs,rs:RSd,nS:nspec,tm:TMEM,mn:MN,bz:BLON?1:0,bh:BHOLD,bo:BO?1:0}}
 function pub(){if(ON&&HOST&&RM){blStamp();RM.presence({g:snap()}).catch(()=>{});try{localStorage.setItem('hq_resume',JSON.stringify({c:CODE,t:Date.now(),g:snap()}))}catch(e){}}}
 const ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},{urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}];
 function peerRoom(name,host){
   return new Promise((resolve,reject)=>{
     if(typeof Peer=='undefined'){reject(new Error('nopeer'));return}
-    let me=null,conn=null,snap={},prev={},cbs=[],conns={},tm=null,seq=0,lastP={},dead=false,okd=false,dl=0,wd=null,vis=null,jt=null,tries=0,doConnect=null;const pres={},upd={};
+    let me=null,conn=null,snap={},prev={},cbs=[],conns={},tm=null,seq=0,lastP={},dead=false,okd=false,dl=0,wd=null,vis=null,jt=null,tries=0,doConnect=null,hb=null,last=0;const pres={},upd={};
     const cfg={config:{iceServers:ICE}};
     const P=host?new Peer('halbat-'+name,cfg):new Peer(undefined,cfg);
     const rec=()=>{if(!dead&&P.disconnected&&!P.destroyed)try{P.reconnect()}catch(e){}};
@@ -537,7 +537,7 @@ function peerRoom(name,host){
       peers(){return Object.keys(snap).map(id=>({peer:id,presence:snap[id].p||{},updatedAt:snap[id].u||0,isMe:id===me,sameTab:id===me}))},
       onPeers(cb){cbs.push(cb);setTimeout(()=>{const o=api.peers();if(o.length)cb({joined:o,updated:[],left:[]})},0)},
       presence(v){if(host)setPres(me,v);else{Object.assign(lastP,v);if(conn&&conn.open)conn.send({t:'p',v:v})}return Promise.resolve()},
-      leave(){dead=true;clearInterval(wd);clearTimeout(jt);if(vis){document.removeEventListener('visibilitychange',vis);window.removeEventListener('online',vis)}try{P.destroy()}catch(e){}}
+      leave(){dead=true;clearInterval(hb);clearInterval(wd);clearTimeout(jt);if(vis){document.removeEventListener('visibilitychange',vis);window.removeEventListener('online',vis)}try{P.destroy()}catch(e){}}
     };
     function emit(){
       const o=api.peers(),ids={},ch={joined:[],updated:[],left:[]};
@@ -554,15 +554,16 @@ function peerRoom(name,host){
       dead=true;clearInterval(wd);clearTimeout(jt);try{P.destroy()}catch(x){}reject(e)});
     P.on('disconnected',()=>{if(dead)return;setTimeout(rec,host?600:0)});
     if(host){
-      P.on('open',id=>{if(me){bc();return}me=id;pres[me]={};upd[me]=++seq;bc();resolve(api)});
+      P.on('open',id=>{if(me){bc();return}me=id;hb=setInterval(()=>{if(dead){clearInterval(hb);return}Object.values(conns).forEach(c=>{if(c.open)c.send({t:'s',s:snap})})},2500);pres[me]={};upd[me]=++seq;bc();resolve(api)});
       P.on('connection',c=>{
         c.on('open',()=>{conns[c.peer]=c;if(!pres[c.peer]){pres[c.peer]={};upd[c.peer]=++seq}bc()});
         c.on('data',d=>{if(d&&d.t=='p')setPres(c.peer,d.v)});
         c.on('close',()=>{delete conns[c.peer];delete pres[c.peer];delete upd[c.peer];bc()});
         c.on('error',()=>{})})
     }else{
-      const wire=c=>{conn=c;c.on('open',()=>{dl=0;if(!okd){okd=true;clearTimeout(jt);resolve(api)}else if(Object.keys(lastP).length)c.send({t:'p',v:lastP})});c.on('data',d=>{if(d&&d.t=='s'){snap=d.s||{};emit()}});c.on('close',()=>{snap={};emit();retry()});c.on('error',()=>{})};
+      const wire=c=>{conn=c;c.on('open',()=>{dl=0;if(!okd){okd=true;clearTimeout(jt);resolve(api)}else if(Object.keys(lastP).length)c.send({t:'p',v:lastP})});c.on('data',d=>{if(d&&d.t=='s'){last=Date.now();snap=d.s||{};emit()}});c.on('close',()=>{snap={};emit();retry()});c.on('error',()=>{})};
       function retry(){if(dead||host)return;if(!dl)dl=Date.now()+300000;if(Date.now()>dl)return;setTimeout(()=>{if(!dead)try{wire(P.connect('halbat-'+name,{reliable:true}))}catch(e){retry()}},3000)}
+      hb=setInterval(()=>{if(dead){clearInterval(hb);return}if(okd&&Date.now()-last>9000&&Object.keys(snap).length){snap={};emit()}},1000);
       globalThis.__retry=retry;doConnect=()=>wire(P.connect('halbat-'+name,{reliable:true}));
       P.on('open',id=>{me=id;if(conn&&conn.open)return;wire(P.connect('halbat-'+name,{reliable:true}))})
     }
@@ -581,8 +582,54 @@ async function peerRoomR(name,host){
     try{return await peerRoom(name,host)}catch(e){last=e;const t=e&&e.type;if(!(t=='network'||t=='server-error'||t=='socket-error'||t=='socket-closed'))break;await new Promise(r=>setTimeout(r,1500))}
   }
   throw last}
-async function getRoom(){
+/* غرف Firebase */
+let FBR=null;
+async function fbRoom(){
+  if(FBR)return FBR;
+  const b='https://labt-al7rof-default-rtdb';let url='';
+  for(const u of [b+'.firebaseio.com',b+'.europe-west1.firebasedatabase.app',b+'.asia-southeast1.firebasedatabase.app']){
+    try{const c=new AbortController();setTimeout(()=>c.abort(),5000);if((await fetch(u+'/rooms/_probe.json',{signal:c.signal})).ok){url=u;break}}catch(e){}}
+  if(!url)return null;
+  const V='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+  const A=await import(V+'app.js'),F=await import(V+'database.js');
+  const db=F.getDatabase(A.initializeApp({apiKey:'AIzaSyCDWMEl48LRwvjlHTjXX2OgXnQYzAuUUSY',projectId:'labt-al7rof',appId:'1:470976576483:web:5515f668278578a3dabed6',databaseURL:url}));
+  let off=0;F.onValue(F.ref(db,'.info/serverTimeOffset'),x=>off=x.val()||0);
+  const parse=v=>{try{return JSON.parse(v.s)||{}}catch(e){return{}}};
+  return FBR={fb:1,async join(name,o){
+    const host=!!(o&&o.host),root=F.ref(db,'rooms/'+name),all=(await F.get(root)).val()||{};
+    const h=Object.keys(all).find(k=>parse(all[k]).role=='host');
+    if(!host){
+      const dead=h&&all[h].off&&Date.now()+off-all[h].off>300000;
+      if(dead)F.remove(root).catch(()=>{});
+      if(!h||dead)throw{type:'peer-unavailable',final:1}}
+    const me=host&&h?h:'u'+Math.random().toString(36).slice(2,10),node=F.ref(db,'rooms/'+name+'/'+me);
+    let pres=host&&h?parse(all[h]):{},data=all,prev={},cbs=[],dead=false,un=null,uc=null;
+    const isHost=()=>pres.role=='host';
+    const push=()=>dead?Promise.resolve():F.update(node,{s:JSON.stringify(pres),off:null});
+    const goOff=()=>F.update(node,{off:F.serverTimestamp()}).catch(()=>{});
+    const api={
+      peers(){return Object.keys(data).map(id=>{const v=data[id],p=parse(v),mine=id==me;
+        if(v.off&&!mine&&p.role!='host')return null;
+        return{peer:id,presence:p,updatedAt:(v.s||'')+(v.off||''),isMe:mine,sameTab:mine,away:!mine&&v.off?v.off-off:0}}).filter(Boolean)},
+      onPeers(cb){cbs.push(cb);setTimeout(()=>{const l=api.peers();if(l.length&&!dead)cb({joined:l,updated:[],left:[]})},0)},
+      presence(v){Object.assign(pres,v);return push()},
+      end(){api.leave();F.remove(root).catch(()=>{})},
+      leave(){if(dead)return;dead=true;un&&un();uc&&uc();document.removeEventListener('visibilitychange',vis);
+        F.onDisconnect(node).cancel().catch(()=>{});if(isHost())goOff();else F.remove(node).catch(()=>{})}
+    };
+    const vis=()=>{if(!isHost()||!matchMedia('(pointer:coarse)').matches)return;if(document.visibilityState=='hidden')goOff();else push()};
+    document.addEventListener('visibilitychange',vis);
+    uc=F.onValue(F.ref(db,'.info/connected'),x=>{if(x.val()&&!dead)F.onDisconnect(node).update({off:F.serverTimestamp()}).then(push).catch(()=>{})});
+    await push();
+    un=F.onValue(root,x=>{data=x.val()||{};const l=api.peers(),now={},ch={joined:[],updated:[],left:[]};
+      l.forEach(p=>{now[p.peer]=p.updatedAt;if(!(p.peer in prev))ch.joined.push(p);else if(prev[p.peer]!==p.updatedAt)ch.updated.push(p)});
+      Object.keys(prev).forEach(id=>{if(!(id in now))ch.left.push({peer:id,presence:{},isMe:false,sameTab:false})});
+      prev=now;if(ch.joined.length||ch.updated.length||ch.left.length)cbs.forEach(cb=>{try{cb(ch)}catch(e){console.error(e)}})});
+    return api}}
+}
+async function getRoom(fb){
   try{
+    if(fb&&typeof claude=='undefined'){const f=await fbRoom();if(f)return f}
     if(typeof claude!='undefined')return await claude.use('room');
     if(await ensurePeer())return{join:(n,o)=>peerRoomR(n,!!(o&&o.host))};
   }catch(e){}
@@ -590,7 +637,7 @@ async function getRoom(){
 }
 async function hostCreate(){
   const a='abcdefghjkmnpqrstuvwxyz23456789';CODE='';for(let i=0;i<5;i++)CODE+=a[Math.floor(Math.random()*a.length)];
-  const R=await getRoom();if(!R){alert(joinErr({type:'nopeer'}));return}
+  const R=await getRoom(1);if(!R){alert(joinErr({type:'nopeer'}));return}
   try{RM=await R.join('hq'+CODE,{host:true})}catch(e){alert('تعذّر إنشاء الغرفة: '+joinErr(e));return}
   ON=1;HOST=1;PH='lobby';SL={A:null,B:null};LP={};NM={A:'الفريق الأول',B:'الفريق الثاني'};owner=null;cells=null;rwin=null;
   RM.presence({role:'host',code:CODE});RM.onPeers(hostPeers);show('lb');renderLobby(snap());pub();
@@ -622,8 +669,8 @@ function hostStart(){if(!(SL.A&&SL.B))return;buildP();PH='play';LP={};LB={};RM.p
 async function joinCheck(){
   {const c0=$('jc').value.trim().toLowerCase();if(/^[a-z][0-9]{3}$/.test(c0)){bellJoinCheck(c0);return}}CODE=$('jc').value.trim().toLowerCase();if(CODE.length<4){$('jm').textContent='اكتب رمز الغرفة';return}
   $('jm').textContent='جارٍ البحث…';GS=null;
-  const R=await getRoom();if(!R){$('jm').textContent=joinErr({type:'nopeer'});return}
-  try{RM=await R.join('hq'+CODE)}catch(e){$('jm').textContent=joinErr(e);return}
+  const R=await getRoom(1);if(!R){$('jm').textContent=joinErr({type:'nopeer'});return}
+  try{RM=await joinWait(R,'hq'+CODE,'jn','jm');if(!RM)return}catch(e){$('jm').textContent=joinErr(e);return}
   ON=1;HOST=0;RM.presence({role:'J'});RM.onPeers(clientPeers);
   setTimeout(()=>{if(!GS&&!JOINED)$('jm').textContent='اتصل الجهاز لكن لم يصل رد من المقدّم — تأكد أن المقدّم فاتح الصفحة، أو جرّب شبكة أخرى [no-reply]'},7000);
 }
@@ -644,7 +691,7 @@ function clientPeers(){
   if(!h){if(JOINED)graceOn();return}
   const me1=RM.peers().find(p=>p.sameTab),hp=me1&&RM.peers().find(p=>p.presence&&p.presence.role=='host'&&p.presence.code==CODE&&p.presence.hand&&p.presence.hand.to===me1.peer&&p.presence.hand.n!==HSEEN);
   if(hp&&JOINED&&hp.presence.g){HSEEN=hp.presence.hand.n;becomeHost(hp.presence.g,hp.peer,hp.presence.hand.n);return}
-  graceOff();const g=h.presence.g;if(!g||!g.sl)return;GS=g;
+  if(h.away){NOTIN=0;if(JOINED)graceOn(h.away)}else graceOff();const g=h.presence.g;if(!g||!g.sl)return;GS=g;
   if(!JOINED){$('jm').textContent='تم العثور على الغرفة';renderJoin(g);return}
   const me=RM.peers().find(p=>p.sameTab);
   const inT=g.tm&&g.tm[MYR]&&me&&g.tm[MYR].includes(me.peer);if(MYR!='S'&&!inT){if(!NOTIN)NOTIN=Date.now()}else NOTIN=0;
@@ -673,8 +720,8 @@ const ihNorm=s=>String(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أ�
 const ihOk=(a,l)=>{const n=ihNorm(a);return n.length>0&&n[0]==ihNorm(l)[0]};
 async function ihResume(){let d=null;try{d=JSON.parse(localStorage.getItem('ih_resume'))}catch(e){}
   if(!d||Date.now()-d.t>300000){resumeCheck();return}
-  ICODE=d.c;const R=await getRoom();if(!R){$('ihmsg').textContent='تعذّر الاتصال بخدمة الأونلاين.';return}
-  let ok=false;try{IR=await R.join('ih'+ICODE);ok=true}catch(e){}
+  ICODE=d.c;const R=await getRoom(1);if(!R){$('ihmsg').textContent='تعذّر الاتصال بخدمة الأونلاين.';return}
+  let ok=false;if(!R.fb)try{IR=await R.join('ih'+ICODE);ok=true}catch(e){}
   for(let i=0;i<5&&!ok;i++){try{IR=await R.join('ih'+ICODE,{host:true});ok=true}catch(e){await new Promise(r=>setTimeout(r,1500))}}
   if(!ok){$('ihmsg').textContent='تعذّرت استعادة الغرفة، حاول بعد قليل.';return}
   IHOST=1;IMY='H';IKEY='';IG=d.g;IN=((IG.pl||[]).find(p=>p.id=='H')||{}).name||'اللاعب';
@@ -689,7 +736,7 @@ function ihCopy(){try{navigator.clipboard.writeText(ICODE.toUpperCase())}catch(e
 async function ihCreate(){
   IN=$('ihn').value.trim().slice(0,12)||'اللاعب';
   const a='abcdefghjkmnpqrstuvwxyz23456789';ICODE='';for(let i=0;i<5;i++)ICODE+=a[Math.floor(Math.random()*a.length)];
-  const R=await getRoom();if(!R){$('ihmsg').textContent='تعذّر الاتصال بخدمة الأونلاين، تأكد من الإنترنت.';return}
+  const R=await getRoom(1);if(!R){$('ihmsg').textContent='تعذّر الاتصال بخدمة الأونلاين، تأكد من الإنترنت.';return}
   try{IR=await R.join('ih'+ICODE,{host:true})}catch(e){$('ihmsg').textContent='تعذّر إنشاء الغرفة';return}
   IHOST=1;IMY='H';IKEY='';IG={ph:'lobby',pl:[{id:'H',name:IN,sc:0}],round:0,total:ITOT,dur:IDUR,letter:'',used:'',ans:{},inv:{},vc:{},rd:[],mt:0,stk:'L0',ch:'H',by:''};
   IR.presence({role:'host',code:ICODE,g:IG});IR.onPeers(ihPeers);show('ih');ihRender()
@@ -733,15 +780,15 @@ function ihIn(el){IAns[+el.dataset.i]=el.value.slice(0,14);if(!IHOST){clearTimeo
 function ihStopBtn(){if(!IAns.every(x=>x.trim()))return;if(IHOST){IHA=IAns;ihStop('H')}else IR.presence({ans:IAns,stop:IG.round})}
 async function ihJoin(){
   IN=$('ihn').value.trim().slice(0,12)||'لاعب';ICODE=$('ihc').value.trim().toLowerCase();if(ICODE.length<4){$('ihmsg').textContent='اكتب رمز الغرفة';return}
-  $('ihmsg').textContent='جارٍ البحث…';const R=await getRoom();if(!R){$('ihmsg').textContent='تعذّر الاتصال بخدمة الأونلاين، تأكد من الإنترنت.';return}
-  try{IR=await R.join('ih'+ICODE)}catch(e){$('ihmsg').textContent=e&&e.type=='peer-unavailable'?'لا توجد غرفة بهذا الرمز':'تعذّر الدخول للغرفة';return}
+  $('ihmsg').textContent='جارٍ البحث…';const R=await getRoom(1);if(!R){$('ihmsg').textContent='تعذّر الاتصال بخدمة الأونلاين، تأكد من الإنترنت.';return}
+  try{IR=await joinWait(R,'ih'+ICODE,'ihm','ihmsg');if(!IR)return}catch(e){$('ihmsg').textContent=e&&e.type=='peer-unavailable'?'لا توجد غرفة بهذا الرمز':'تعذّر الدخول للغرفة';return}
   IHOST=0;IG=null;IKEY='';IFin=0;IR.presence({role:'P',name:IN,ans:['','','','',''],fin:0,stop:0});IR.onPeers(ihClient);
   setTimeout(()=>{if(!IG)$('ihmsg').textContent='لا توجد غرفة بهذا الرمز'},5000)
 }
 function ihClient(){
   if(!IR||IHOST)return;const h=IR.peers().find(p=>p.presence&&p.presence.role=='host'&&p.presence.code==ICODE);
   if(!h||!h.presence.g){if(IG)graceOn();return}
-  graceOff();
+  if(h.away)graceOn(h.away);else graceOff();
   const me=IR.peers().find(p=>p.sameTab);IMY=me?me.peer:'';const first=!IG;IG=h.presence.g;
   if(IG.ph=='collect'&&IFin!==IG.round){IFin=IG.round;IR.presence({ans:IAns,fin:IG.round})}
   if(first)show('ih');ihRender()
@@ -767,15 +814,37 @@ function ihRender(){
     b.innerHTML=t+'<div class="cap">اضغط على إجابة لاعب آخر إن كانت غير صحيحة؛ تُلغى إذا اعترض عليها كل اللاعبين الآخرين</div><button class="btn go" style="width:100%"'+(IRdy===g.stk?' disabled':'')+' onclick="ihReady()">'+(IRdy===g.stk?'بانتظار الباقين ('+g.rd.length+'/'+g.pl.length+')…':(g.round>=g.total?'جاهز لعرض النتيجة':'جاهز للجولة التالية'))+'</button>'}
   else if(g.ph=='end'){const r=[...g.pl].sort((x,y)=>y.sc-x.sc);b.innerHTML='<div class="big" style="font-size:30px">'+esc(r[0].name)+' يفوز!</div>'+r.map((p,i)=>'<div class="lr"><span>'+(i+1)+'. '+esc(p.name)+'</span><b>'+p.sc+'</b></div>').join('')+'<button class="btn go" style="width:100%;margin-top:10px"'+(IRdy===g.stk?' disabled':'')+' onclick="ihReady()">'+(IRdy===g.stk?'بانتظار الباقين…':'العب مجددًا')+'</button>';confetti();if(IEK!==g.stk){IEK=g.stk;sfx('champion',.2)}}
 }
-function graceOn(){if(GRC)return;GRC=Date.now();GRT=setInterval(()=>{const left=300-Math.floor((Date.now()-GRC)/1000);if(left<=0){graceOff();leaveRoom();show('gm');$('gmm').textContent='انتهت الغرفة';return}$('gb').style.display='';$('gb').textContent='المقدّم غير متصل — تُغلق الغرفة بعد '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')},1000)}
+function graceOn(since){if(GRC)return;GRC=since||Date.now();GRT=setInterval(()=>{const left=300-Math.floor((Date.now()-GRC)/1000);if(left<=0){graceOff();leaveRoom();show('gm');$('gmm').textContent='انتهت الغرفة';return}$('gb').style.display='';$('gb').textContent='المقدّم غير متصل — تُغلق الغرفة بعد '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')},1000)}
 function graceOff(){if(GRT)clearInterval(GRT);GRT=null;GRC=null;$('gb').style.display='none'}
+let JW=0,AWAY=0;
+async function joinWait(R,id,scr,el){
+  const my=++JW,end=Date.now()+300000,here=()=>my==JW&&document.documentElement.dataset.scr==scr;
+  for(;;){
+    try{const x=await R.join(id);if(here())return x;x.leave();return null}
+    catch(e){if(!here())return null;if(!e||e.final||e.type!='peer-unavailable'||Date.now()>end)throw e;
+      const l=Math.max(0,Math.ceil((end-Date.now())/1000));
+      $(el).textContent='المقدّم غير متصل الآن. تأكد من الرمز وابقَ في الصفحة، وستدخل تلقائيًا عند رجوعه ('+Math.floor(l/60)+':'+String(l%60).padStart(2,'0')+')';
+      await new Promise(r=>setTimeout(r,2000));if(!here())return null}
+  }
+}
+function stampRoom(){
+  [['hq_resume',ON&&HOST&&RM],['ih_resume',IHOST&&IR]].forEach(([k,on])=>{if(!on)return;try{const d=JSON.parse(localStorage.getItem(k));if(d){d.t=Date.now();localStorage.setItem(k,JSON.stringify(d))}}catch(e){}});
+}
+setInterval(()=>{if(!AWAY&&document.visibilityState=='visible')stampRoom()},3000);
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState=='hidden'){stampRoom();AWAY=Date.now();return}
+  const gone=AWAY&&Date.now()-AWAY>300000;AWAY=0;
+  const q=ON&&HOST,i=IHOST;
+  if(gone&&(q||i)){const x=q?RM:IR;x&&x.end&&x.end();leaveRoom();try{localStorage.removeItem(q?'hq_resume':'ih_resume')}catch(e){}show('gm');resumeCheck();$('gmm').textContent='انتهت الغرفة لأنك غبت أكثر من 5 دقائق'}
+});
+window.addEventListener('pagehide',stampRoom);
 function resumeCheck(){let d=null,e=null;try{d=JSON.parse(localStorage.getItem('hq_resume'));e=JSON.parse(localStorage.getItem('ih_resume'))}catch(x){}
   const ok=o=>o&&Date.now()-o.t<300000;$('rsm').style.display=ok(d)?'':'none';if(ok(d))$('rsm').textContent='العودة إلى غرفتي ('+String(d.c).toUpperCase()+')';
   $('rsm2').style.display=ok(e)?'':'none';if(ok(e))$('rsm2').textContent='العودة إلى غرفتي ('+String(e.c).toUpperCase()+')'}
 async function hostResume(){let d=null;try{d=JSON.parse(localStorage.getItem('hq_resume'))}catch(e){}
   if(!d||Date.now()-d.t>300000){resumeCheck();return}
-  CODE=d.c;const R=await getRoom();if(!R){alert('تعذّر الاتصال بخدمة الأونلاين.');return}
-  let ok=false;try{RM=await R.join('hq'+CODE);ok=true}catch(e){}
+  CODE=d.c;const R=await getRoom(1);if(!R){alert('تعذّر الاتصال بخدمة الأونلاين.');return}
+  let ok=false;if(!R.fb)try{RM=await R.join('hq'+CODE);ok=true}catch(e){}
   for(let i=0;i<5&&!ok;i++){try{RM=await R.join('hq'+CODE,{host:true});ok=true}catch(e){await new Promise(r=>setTimeout(r,1500))}}
   if(!ok){alert('تعذّرت استعادة الغرفة، حاول بعد قليل.');return}
   const g=d.g;ON=1;HOST=1;buildP();PH=g.ph;SL={A:null,B:null};TMEM={A:[],B:[]};MN={A:[],B:[]};LP={};Qs=null;RSd=null;rwin=null;nspec=0;BLON=g.bz?1:0;BHOLD=g.bh==null?30:+g.bh||0;BO=!!g.bo;NM=g.NM;CA=g.CA;CB=g.CB;applyColors();N=g.N;RN=g.RN;
